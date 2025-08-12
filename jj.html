@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Permintaan Maaf Elegan</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap');
+
+  body {
+    font-family: 'Playfair Display', serif;
+    background: linear-gradient(135deg, #f9d5d3, #cfa8dc);
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #5a2a53;
+    overflow: hidden;
+  }
+  h2 {
+    margin-bottom: 30px;
+    font-weight: 700;
+    font-size: 2rem;
+    letter-spacing: 0.05em;
+    color: #6b3a57;
+    text-shadow: 0 1px 3px rgba(107, 58, 87, 0.3);
+  }
+  #container {
+    position: relative;
+    width: 300px;
+    height: 70px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 20px;
+    box-shadow: 0 6px 15px rgba(167,74,123,0.3);
+    user-select: none;
+  }
+  button {
+    position: absolute;
+    top: 15px;
+    padding: 15px 30px;
+    font-weight: 700;
+    font-size: 18px;
+    border-radius: 30px;
+    border: 2px solid #a74a7b;
+    background: white;
+    color: #a74a7b;
+    cursor: pointer;
+    transition: left 0.5s ease, top 0.5s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    white-space: nowrap;
+    user-select: none;
+  }
+  button:hover {
+    background-color: #f4d0e6;
+    box-shadow: 0 0 12px rgba(167, 74, 123, 0.5);
+  }
+  #iya {
+    left: 10px;
+  }
+  #tidak {
+    left: 160px;
+  }
+  #message {
+    margin-top: 40px;
+    font-weight: 700;
+    font-size: 22px;
+    color: #702d50;
+    min-height: 30px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    user-select: none;
+    text-align: center;
+    max-width: 320px;
+  }
+
+  .love {
+    position: fixed;
+    font-size: 16px;
+    user-select: none;
+    pointer-events: none;
+    will-change: transform, opacity;
+    animation-fill-mode: forwards;
+    animation-name: spreadFade;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @keyframes spreadFade {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: translate3d(var(--x), var(--y), 0) scale(1.8);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h2>sorry haniiiii</h2>
+
+<div id="container">
+  <button id="iya">Iyaa</button>
+  <button id="tidak">Tidak</button>
+</div>
+
+<div id="message"></div>
+
+<script>
+  const iyaBtn = document.getElementById('iya');
+  const tidakBtn = document.getElementById('tidak');
+  const message = document.getElementById('message');
+  const container = document.getElementById('container');
+
+  function randomRange(min, max) {
+    return Math.random() * (max - min) + min;
+  }
+
+  function createLove() {
+    const love = document.createElement('div');
+    love.classList.add('love');
+    love.textContent = '❤️';
+
+    const size = randomRange(12, 20);
+    love.style.fontSize = size + 'px';
+
+    const colors = ['#e91e63', '#d81b60', '#c2185b', '#ad1457', '#880e4f'];
+    love.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+    const rect = iyaBtn.getBoundingClientRect();
+
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+
+    const outerRadius = 50;
+    const innerRadius = 30;
+
+    let angle, distance;
+
+    do {
+      angle = Math.random() * 2 * Math.PI;
+      distance = Math.random() * outerRadius;
+    } while (distance < innerRadius);
+
+    const startX = centerX + Math.cos(angle) * distance;
+    const startY = centerY + Math.sin(angle) * distance;
+
+    love.style.left = startX + 'px';
+    love.style.top = startY + 'px';
+
+    const screenWidth = window.innerWidth;
+    const screenHeight = window.innerHeight;
+    const screenDiagonal = Math.sqrt(screenWidth ** 2 + screenHeight ** 2);
+
+    const spreadRadius = screenDiagonal * randomRange(1.5, 2);
+    const moveAngle = Math.random() * 2 * Math.PI;
+    const moveDistance = spreadRadius;
+
+    const moveX = Math.cos(moveAngle) * moveDistance;
+    const moveY = Math.sin(moveAngle) * moveDistance;
+
+    love.style.setProperty('--x', moveX + 'px');
+    love.style.setProperty('--y', moveY + 'px');
+
+    // Durasi animasi dikurangi menjadi 4.5 - 6 detik supaya tidak terlalu lama
+    love.style.animationDuration = randomRange(4.5, 6) + 's';
+
+    document.body.appendChild(love);
+
+    love.addEventListener('animationend', () => {
+      love.remove();
+    });
+  }
+
+  function showMessage(text) {
+    message.textContent = text;
+    message.style.opacity = '1';
+    setTimeout(() => {
+      message.style.opacity = '0';
+    }, 600);
+  }
+
+  iyaBtn.addEventListener('click', () => {
+    showMessage('tengyuuu lop uuuu');
+    // Kurangi jumlah love jadi 140 dan delay naik jadi 12ms supaya lebih ringan
+    for(let i=0; i<140; i++) {
+      setTimeout(createLove, i*12);
+    }
+  });
+
+  tidakBtn.addEventListener('click', () => {
+    showMessage('Gak kena wlee');
+
+    const offset = 60;
+
+    const maxLeft = container.clientWidth - tidakBtn.offsetWidth + offset;
+    const maxTop = container.clientHeight - tidakBtn.offsetHeight + offset;
+
+    const minLeft = -offset;
+    const minTop = -offset;
+
+    const currentLeft = parseInt(window.getComputedStyle(tidakBtn).left, 10);
+    const currentTop = parseInt(window.getComputedStyle(tidakBtn).top, 10);
+
+    let newLeft, newTop;
+    do {
+      newLeft = Math.floor(Math.random() * (maxLeft - minLeft + 1)) + minLeft;
+      newTop = Math.floor(Math.random() * (maxTop - minTop + 1)) + minTop;
+    } while (
+      Math.abs(newLeft - currentLeft) < 50 && Math.abs(newTop - currentTop) < 50
+    );
+
+    tidakBtn.style.left = newLeft + 'px';
+    tidakBtn.style.top = newTop + 'px';
+  });
+</script>
+
+</body>
+</html>
